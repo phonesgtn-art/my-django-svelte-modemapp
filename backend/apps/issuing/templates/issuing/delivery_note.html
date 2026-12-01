@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ advice_no }} NTC Service Advice Note</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font: 12px/1.45 Calibri, "Segoe UI", Arial, sans-serif; color: #000; }
+  .toolbar { width: 210mm; margin: 10px auto 0; text-align: right; }
+  .toolbar button { padding: 8px 16px; font: inherit; background: #1f5fbf; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 10px auto; padding: 10mm 14mm; background: #fff; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .head img { height: 20mm; }
+  .head .mid { text-align: center; flex: 1; line-height: 1.3; }
+  .head .org { font-size: 15px; font-weight: bold; text-decoration: underline; }
+  .head .unit { font-size: 14px; text-decoration: underline; }
+  .head .small { font-size: 12px; }
+  .head .gov { text-align: center; font-size: 10px; font-weight: bold; width: 34mm; }
+  .head .gov img { height: 18mm; }
+  h1 { text-align: center; font-size: 15px; text-decoration: underline; margin: 14px 0 16px; }
+  h2 { font-size: 12px; text-decoration: underline; margin: 12px 0 5px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; margin: 7px 0; }
+  .grow { flex: 1; }
+  b, .label { font-weight: bold; }
+  .v { display: inline-block; min-width: 40mm; padding: 0 4px; border-bottom: 1px solid #000; font-weight: 500; vertical-align: bottom; }
+  .v.wide { min-width: 120mm; }
+  .v.short { min-width: 24mm; }
+  .box { font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif; font-size: 14px; line-height: 1; }
+  .opt { margin-right: 12px; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { font-weight: bold; }
+  .eq td { height: 10mm; }
+  .eq .acc td { height: auto; }
+  .note { border: 1px dashed #000; padding: 5px 8px; margin-top: 0; font-style: italic; }
+  .sign { margin: 34px 0 6px; text-align: center; font-size: 13px; }
+  .office td { height: 12mm; }
+  .foot p { margin: 9px 0; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; padding: 0; width: auto; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Print</button></div>
+<div class="sheet">
+  <div class="head">
+    <img src="{{ logo_ntc }}" alt="NTC">
+    <div class="mid">
+      <div class="org">{{ org_name }}</div>
+      <div class="unit">{{ org_unit }}</div>
+      <div class="small" style="text-decoration: underline;">{{ org_address }}</div>
+      <div class="small">{{ org_contact }}</div>
+    </div>
+    <div class="gov"><img src="{{ logo_emblem }}" alt=""><br>Ministry of Information Technology &amp; Telecom</div>
+  </div>
+
+  <h1>NTC SERVICE ADVICE NOTE</h1>
+
+  <div class="row">
+    <div><b>Advice Note#:</b> <span class="v">{{ advice_no }}</span></div>
+    <div><b>Date:</b> <span class="v">{{ date }}</span></div>
+  </div>
+
+  <div class="row">
+    <div><b>Request Type:</b>
+      <span class="opt"><span class="box">{{ req_new }}</span> New</span>
+      <span class="opt"><span class="box">{{ req_replacement }}</span> Replacement</span>
+      <span class="opt"><span class="box">{{ req_package }}</span> Package Change</span>
+      <span class="opt"><span class="box">{{ req_shifting }}</span> Shifting</span>
+      <span class="opt"><span class="box">{{ req_disconnection }}</span> Disconnection</span>
+      <span class="opt"><span class="box">{{ req_port }}</span> Port Change</span>
+    </div>
+  </div>
+
+  <h2>1. SERVICE DETAILS</h2>
+  <div class="row">
+    <div><b>Service Type:</b>
+      <span class="opt"><span class="box">{{ svc_dsl }}</span> DSL</span>
+      <span class="opt"><span class="box">{{ svc_intranet }}</span> Intranet</span>
+      <span class="opt"><span class="box">{{ svc_gpon }}</span> GPON</span>
+      <span class="opt"><span class="box">{{ svc_cir }}</span> CIR</span>
+    </div>
+    <div><b>Bandwidth:</b> <span class="v short">{{ bandwidth }}</span> Mbps</div>
+  </div>
+
+  <h2>2. SUBSCRIBER INFORMATION</h2>
+  <div class="row">
+    <div><b>Name:</b> <span class="v">{{ sub_name }}</span></div>
+    <div><b>Designation:</b> <span class="v">{{ designation }}</span></div>
+    <div><b>BPS:</b> <span class="v short">{{ bps }}</span></div>
+  </div>
+  <div class="row">
+    <div><b>Telephone No:</b> <span class="v">{{ telephone }}</span></div>
+    <div class="grow" style="text-align: right;"><b>Department:</b> <span class="v wide" style="min-width: 80mm;">{{ department }}</span></div>
+  </div>
+  <div class="row"><div class="grow"><b>Address:</b> <span class="v" style="min-width: 150mm;">{{ address }}</span></div></div>
+
+  <h2>3. EQUIPMENT / DEVICE RECEIPT</h2>
+  <p style="margin: 0 0 4px; font-style: italic; font-size: 13px;">(Please acknowledge the receipt of issued equipment)</p>
+  <table class="eq">
+    <tr><th style="width: 9%;">Sr. #</th><th style="width: 30%;">Equipment</th><th style="width: 12%;">Quantity</th><th style="width: 26%;">Modem Serial No.</th><th>Remarks</th></tr>
+    <tr><td>1</td><td>{{ equipment }}</td><td>{{ quantity }}</td><td style="font-family: Consolas, 'DejaVu Sans Mono', monospace;">{{ serial }}</td><td>{{ remarks }}</td></tr>
+    <tr class="acc"><td colspan="5"><b>Accessories :</b> &nbsp;
+      <span class="opt"><span class="box">{{ acc_power_adapter }}</span> Power Adapter</span>
+      <span class="opt"><span class="box">{{ acc_lan_cable }}</span> LAN Cable</span>
+      <span class="opt"><span class="box">{{ acc_line_cord }}</span> Line Cord</span>
+      <span class="opt"><span class="box">{{ acc_splitter }}</span> Splitter</span></td></tr>
+  </table>
+  <div class="note"><b>Note:</b> EQUIPMENT ISSUED REMAINS NTC PROPERTY AND MUST BE RETURNED UPON DISCONNECTION. NON-COMPLIANCE MAY RESULT IN BILLING OF APPLICABLE CHARGES.</div>
+
+  <div class="sign"><b>Subscriber's Signature &amp; Stamp:</b> <span class="v" style="min-width: 70mm;">&nbsp;</span></div>
+
+  <h2>4. FOR OFFICE USE ONLY;</h2>
+  <table class="office">
+    <tr><th>Dept. code</th><th>Telephone Number</th><th>MSAG/ Location</th><th>Slot/ Port</th><th>Package</th><th>Modem/ CPE</th><th>NTC Technician P#, Signature</th></tr>
+    <tr><td>{{ dept_code }}</td><td>{{ telephone }}</td><td>{{ msag }}</td><td>{{ slot_port }}</td><td>{{ package }}</td><td style="font-family: Consolas, 'DejaVu Sans Mono', monospace;">{{ serial }}</td><td rowspan="2"></td></tr>
+    <tr><td colspan="1">Port/ Package change</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="foot">
+    <p><b>File No:</b> <span class="v" style="min-width: 55mm;">{{ file_no }}</span></p>
+    <p><b>Activation Date:</b> <span class="v" style="min-width: 45mm;">{{ activation_date }}</span></p>
+    <p><b>Billing Person:</b> <span class="v" style="min-width: 42mm;">&nbsp;</span>
+       &nbsp; <b>ADE (DNW):</b> <span class="v" style="min-width: 42mm;">&nbsp;</span>
+       &nbsp; <b>ADE / ES (P):</b> <span class="v" style="min-width: 36mm;">&nbsp;</span></p>
+  </div>
+</div>
+</body>
+</html>
